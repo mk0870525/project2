@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LocalGuide</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+    <style>
+        body { background: #f8fafc; }
+        .admin-shell { max-width: 1100px; margin: 30px auto; padding: 24px; }
+        .admin-card { background: white; padding: 24px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .stat-box { padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #ff7a59, #ff9c74); color: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        .admin-actions { display: flex; gap: 10px; margin-top: 16px; }
+        .admin-actions input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    </style>
+</head>
+<body>
+    <div class="admin-shell">
+        <h1>Admin Dashboard</h1>
+        <p class="switch-text">Manage users and incoming travel requests.</p>
+
+        <div class="admin-actions">
+            <input id="adminEmail" placeholder="Admin email" value="admin@localguide.com">
+            <input id="adminPassword" placeholder="Admin password" type="password" value="admin123">
+            <button class="btn btn-solid" onclick="loginAdmin()">Login</button>
+        </div>
+
+        <div id="adminContent" style="display:none;">
+            <div class="admin-grid" style="margin-top: 20px;">
+                <div class="stat-box">
+                    <h3 id="userCount">0</h3>
+                    <p>Registered users</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="messageCount">0</h3>
+                    <p>Messages received</p>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h2>Users</h2>
+                <table>
+                    <thead><tr><th>Name</th><th>Email</th><th>Registered</th></tr></thead>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+
+            <div class="admin-card">
+                <h2>Messages</h2>
+                <table>
+                    <thead><tr><th>Name</th><th>Email</th><th>Message</th></tr></thead>
+                    <tbody id="messagesTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let token = '';
+        async function loginAdmin() {
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            const response = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const result = await response.json();
+            if (!result.token) {
+                alert(result.message || 'Login failed');
+                return;
+            }
+            token = result.token;
+            document.getElementById('adminContent').style.display = 'block';
+            loadDashboard();
+        }
+
+        async function loadDashboard() {
+            const response = await fetch('/api/admin/dashboard', { headers: { Authorization: `Bearer ${token}` } });
+            const result = await response.json();
+            if (!result.success) {
+                alert(result.message || 'Unauthorized');
+                return;
+            }
+            document.getElementById('userCount').textContent = result.stats.users;
+            document.getElementById('messageCount').textContent = result.stats.contacts;
+            document.getElementById('usersTable').innerHTML = result.users.map(user => `<tr><td>${user.name}</td><td>${user.email}</td><td>${user.created_at}</td></tr>`).join('');
+            document.getElementById('messagesTable').innerHTML = result.contacts.map(item => `<tr><td>${item.name}</td><td>${item.email}</td><td>${item.message}</td></tr>`).join('');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Guide</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="home.html">LocalGuide</a>
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="index.html">Explore</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="actions">
+                <a class="btn btn-outline" href="login.html">Login</a>
+                <a class="btn btn-solid" href="signup.html">Sign up</a>
+            </div>
+        </header>
+
+        <main class="hero-section">
+            <div class="hero-copy">
+                <p class="eyebrow">Travel smarter with local help</p>
+                <h1>Find a local guide and discover Egypt like a local.</h1>
+                <p class="hero-text">From hidden beaches to ancient cities, connect with trusted guides who know the best experiences.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-solid" href="index.html">Explore guides</a>
+                    <a class="btn btn-outline" href="#about">Learn more</a>
+                </div>
+                <div class="stats">
+                    <div>
+                        <strong>4.9/5</strong>
+                        <span>Rated guides</span>
+                    </div>
+                    <div>
+                        <strong>100+</strong>
+                        <span>Trips booked</span>
+                    </div>
+                    <div>
+                        <strong>24/7</strong>
+                        <span>Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="mini-card card-one"></div>
+                <div class="mini-card card-two"></div>
+                <div class="mini-card card-three"></div>
+            </div>
+        </main>
+
+        <section class="features-section" id="about">
+            <div class="section-title">
+                <p class="eyebrow">Why choose us</p>
+                <h2>Everything you need for a great trip</h2>
+            </div>
+            <div class="feature-list">
+                <article class="feature-card">
+                    <h3>Trusted guides</h3>
+                    <p>Verified locals with real knowledge and excellent reviews.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Easy booking</h3>
+                    <p>Reserve your perfect experience quickly and safely.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Local stories</h3>
+                    <p>Enjoy authentic tips, hidden spots, and memorable moments.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="steps-section">
+            <div class="section-title">
+                <p class="eyebrow">How it works</p>
+                <h2>From planning to exploring in three simple steps</h2>
+            </div>
+            <div class="steps-grid">
+                <article class="feature-card">
+                    <h3>1. Share your plan</h3>
+                    <p>Tell us your destination, style, and preferred pace.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>2. Match with local experts</h3>
+                    <p>We recommend guides who fit your interests and budget.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>3. Enjoy your journey</h3>
+                    <p>Book confidently and experience Egypt from a local perspective.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="destination-section">
+            <div class="section-title">
+                <p class="eyebrow">Popular places</p>
+                <h2>Discover amazing destinations</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="destination-card">
+                    <div class="destination-image image-one"></div>
+                    <div class="destination-body">
+                        <h3>Dahab, South Sinai</h3>
+                        <p>12 local guides available</p>
+                    </div>
+                </article>
+                <article class="destination-card">
+                    <div class="destination-image image-two"></div>
+                    <div class="destination-body">
+                        <h3>Sharm El Sheikh</h3>
+                        <p>8 local guides available</p>
+                    </div>
+                </article>
+                <article class="destination-card">
+                    <div class="destination-image image-three"></div>
+                    <div class="destination-body">
+                        <h3>Cairo, Egypt</h3>
+                        <p>15 local guides available</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="testimonial-section">
+            <div class="section-title">
+                <p class="eyebrow">Traveler love</p>
+                <h2>What people say about us</h2>
+            </div>
+            <div class="testimonial-grid">
+                <article class="testimonial-card">
+                    <p>“Our guide made the whole trip special. We saw places we would never have found alone.”</p>
+                    <strong>— Sara, London</strong>
+                </article>
+                <article class="testimonial-card">
+                    <p>“Friendly, professional, and full of amazing local tips. Absolutely worth it.”</p>
+                    <strong>— Omar, Cairo</strong>
+                </article>
+                <article class="testimonial-card">
+                    <p>“Easy booking and a very smooth experience from start to finish.”</p>
+                    <strong>— Lina, Dubai</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="contact-card">
+                <div>
+                    <p class="eyebrow">Get in touch</p>
+                    <h2>Plan your next Egypt trip with us</h2>
+                    <p>Tell us your destination and we will help you find the perfect local guide.</p>
+                </div>
+                <form class="contact-form" id="homeContactForm">
+                    <input type="text" name="name" placeholder="Your name" required>
+                    <input type="email" name="email" placeholder="Your email" required>
+                    <textarea rows="4" name="message" placeholder="Tell us about your trip" required></textarea>
+                    <button class="btn btn-solid" type="submit">Send request</button>
+                    <p id="homeContactMessage" class="switch-text"></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="cta-banner">
+            <h2>Ready to start your Egyptian adventure?</h2>
+            <a class="btn btn-solid" href="index.html">Browse destinations</a>
+        </section>
+
+        <footer>
+            <span>© 2026 LocalGuide</span>
+            <span>Product • Company • Contact</span>
+        </footer>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

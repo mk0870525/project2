@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - LocalGuide</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="home.html">LocalGuide</a>
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="index.html">Explore</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="actions">
+                <a class="btn btn-outline" href="login.html">Login</a>
+                <a class="btn btn-solid" href="signup.html">Sign up</a>
+            </div>
+        </header>
+
+        <section class="page-banner contact-banner">
+            <div>
+                <p class="eyebrow">Contact us</p>
+                <h1>We are here to help you plan your trip.</h1>
+                <p>Send us your questions, ideas, or travel plans and we will reach out shortly.</p>
+            </div>
+        </section>
+
+        <section class="contact-page">
+            <div class="contact-card">
+                <div>
+                    <h2>Get in touch</h2>
+                    <p>Email: hello@localguide.com</p>
+                    <p>Phone: +20 100 000 0000</p>
+                    <p>Location: Cairo, Egypt</p>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" name="name" placeholder="Your name" required>
+                    <input type="email" name="email" placeholder="Your email" required>
+                    <textarea rows="5" name="message" placeholder="Your message" required></textarea>
+                    <button class="btn btn-solid" type="submit">Send message</button>
+                    <p id="contactMessage" class="switch-text"></p>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 LocalGuide</span>
+            <span>Support • Contact • Travel</span>
+        </footer>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
